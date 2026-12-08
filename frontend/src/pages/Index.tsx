@@ -27,9 +27,13 @@ function getLastWednesdayOfMonth(year: number, month: number) {
   return new Date(year, month + 1, 0 - daysToSubtract);
 }
 
-function getNextLastWednesday(reference = new Date()) {
+function getNextEventDate(reference = new Date()) {
   const year = reference.getFullYear();
   const month = reference.getMonth();
+  const decemberOverride = new Date(2026, 11, 16);
+  if (year === 2026 && month === 11 && reference <= decemberOverride) {
+    return decemberOverride;
+  }
   const lastWednesdayThisMonth = getLastWednesdayOfMonth(year, month);
   if (reference <= lastWednesdayThisMonth) {
     return lastWednesdayThisMonth;
@@ -58,7 +62,7 @@ function formatEventDate(date: Date) {
   return `${month} ${day}${suffix(day)}, ${year}`;
 }
 
-const eventDate = getNextLastWednesday();
+const eventDate = getNextEventDate();
 const stagger = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.15 } },

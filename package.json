@@ -1,0 +1,10 @@
+{
+  "name": "genuine-biz-flow",
+  "private": true,
+  "scripts": {
+    "dev": "node init && concurrently -k -n api,web -c blue,green \"npm --prefix api run dev\" \"npm --prefix frontend run client -- --host 127.0.0.1\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -99,6 +99,12 @@ async function sendConfirmationEmail(email, name) {
     return false;
   }
 
+  const now = new Date();
+  const eventDateText =
+    now.getFullYear() === 2026 && now.getMonth() === 11
+      ? 'Wednesday, December 16, 2026'
+      : 'Every 4th Wednesday of the month';
+
   // Create transporter fresh for each request (more reliable in serverless)
   const mailTransporter = nodemailer.createTransport({
     service: 'gmail',
@@ -138,7 +144,7 @@ async function sendConfirmationEmail(email, name) {
       <!-- Event Details -->
       <div style="margin:25px 0; padding:18px; background:#f5f7fa; border-left:5px solid #df902e;">
         <strong>📅 Event Details</strong><br><br>
-        <strong>When:</strong> Every 4th Wednesday of the month<br>
+        <strong>When:</strong> ${eventDateText}<br>
         <strong>Time:</strong> 12:00 PM PST / 3:00 PM EST<br>
         <strong>Location:</strong> Online via Zoom
       </div>
